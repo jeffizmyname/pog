@@ -1,0 +1,127 @@
+[gd_scene load_steps=8 format=3 uid="uid://klgglbwusrbi"]
+
+[ext_resource type="PackedScene" uid="uid://dqkt45bixwjvy" path="res://goal.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dtka53ncw12rg" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bkdgmrklig8co" path="res://ball.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://br8lxwgt036pj" path="res://wall.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bbo7ohi61vfe3" path="res://hud.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://djblidbqqac6t" path="res://menu.gd" id="6_7mycd"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0xm2m"]
+
+[node name="Main" type="Node2D"]
+
+[node name="goal1" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="goal2" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(1920, 7)
+player = 1
+
+[node name="stripe" type="Node2D" parent="."]
+material = SubResource("CanvasItemMaterial_0xm2m")
+position = Vector2(940, 540)
+
+[node name="ColorRect" type="ColorRect" parent="stripe"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -600.0
+offset_right = 20.0
+offset_bottom = 605.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="player1" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(50, 465)
+
+[node name="player2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(1870, 465)
+player = 2
+
+[node name="ball" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(940, 537)
+
+[node name="wall1" parent="." instance=ExtResource("4_1bvp3")]
+
+[node name="wall2" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(10, 1100)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("5_lquwl")
+
+[node name="Points1" type="RichTextLabel" parent="HUD"]
+offset_left = 752.0
+offset_top = 37.0
+offset_right = 858.0
+offset_bottom = 179.0
+theme_override_font_sizes/normal_font_size = 100
+text = "0"
+horizontal_alignment = 1
+
+[node name="Points2" type="RichTextLabel" parent="HUD"]
+offset_left = 1029.0
+offset_top = 35.0
+offset_right = 1135.0
+offset_bottom = 177.0
+theme_override_font_sizes/normal_font_size = 100
+text = "0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="HUD"]
+offset_left = 899.0
+offset_top = 16.0
+offset_right = 979.0
+offset_bottom = 79.0
+text = "reset"
+
+[node name="Menu" type="CanvasLayer" parent="."]
+script = ExtResource("6_7mycd")
+
+[node name="ColorRect" type="ColorRect" parent="Menu"]
+offset_right = 1926.0
+offset_bottom = 1092.0
+color = Color(0.11858138, 0.11858138, 0.11858138, 1)
+
+[node name="Single" type="Button" parent="Menu"]
+offset_left = 550.0
+offset_top = 320.0
+offset_right = 971.0
+offset_bottom = 424.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 70
+text = "Singleplayer"
+
+[node name="Multi" type="Button" parent="Menu"]
+offset_left = 1192.0
+offset_top = 443.0
+offset_right = 1587.0
+offset_bottom = 547.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 70
+text = "Multiplayer"
+
+[node name="Exit" type="Button" parent="Menu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = 91.0
+offset_right = -52.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 70
+text = "Exit gam"
+
+[connection signal="scored" from="goal1" to="HUD" method="update_score"]
+[connection signal="scored" from="goal2" to="HUD" method="update_score"]
+[connection signal="pressed" from="HUD/Button" to="HUD" method="reset"]
+[connection signal="pressed" from="Menu/Single" to="Menu" method="play_single"]
+[connection signal="pressed" from="Menu/Multi" to="Menu" method="play_multi"]
+[connection signal="pressed" from="Menu/Exit" to="Menu" method="exit_game"]

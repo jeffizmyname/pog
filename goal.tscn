@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqkt45bixwjvy"]
+
+[ext_resource type="Script" uid="uid://1qfh72qd2hdq" path="res://goal.gd" id="1_6k3qi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7sh37"]
+size = Vector2(20, 1103)
+
+[node name="goal" type="StaticBody2D"]
+script = ExtResource("1_6k3qi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 541.5)
+shape = SubResource("RectangleShape2D_7sh37")
